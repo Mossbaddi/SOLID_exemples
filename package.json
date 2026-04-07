@@ -1,0 +1,23 @@
+{
+  "name": "solid_exemples",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "S": "ts-node src/S/index.ts",
+    "O": "ts-node src/O/index.ts",
+    "L": "ts-node src/L/index.ts",
+    "I": "ts-node src/I/index.ts",
+    "D": "ts-node src/D/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}
