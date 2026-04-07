@@ -7,6 +7,7 @@ import {
   VipDiscount,
   NoDiscount,
 } from "./good";
+import { DiscountRegistry, discountHandlers, vipHandler } from "./good-jump-table";
 
 const price = 100;
 
@@ -37,3 +38,21 @@ for (const { label, strategy } of strategies) {
   console.log(`  ${label} → ${calc.calculate(price, strategy).toFixed(2)} €`);
 }
 console.log("  ✅  'vip' ajouté sans modifier DiscountCalculator");
+
+console.log("\n" + "-".repeat(60));
+console.log("\n✅ BON (jump table) : registration dynamique, dispatch sans if/else\n");
+
+const registry = new DiscountRegistry();
+
+// Enregistrement des handlers existants — DiscountRegistry ne sait rien d'eux
+for (const [type, handler] of Object.entries(discountHandlers)) {
+  registry.register(type, handler);
+}
+
+// ✨ Extension : "vip" enregistré de l'extérieur, sans modifier DiscountRegistry
+registry.register("vip (nouveau)", vipHandler);
+
+for (const type of registry.knownTypes()) {
+  console.log(`  ${type.padEnd(14)} → ${registry.calculate(price, type).toFixed(2)} €`);
+}
+console.log("  ✅  'vip' enregistré sans modifier DiscountRegistry");
